@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Firmware Management</h2>
+<div class="mb-3">
+    <form action="/api/firmware" method="post" enctype="multipart/form-data">
+        <div class="input-group">
+            <input type="file" class="form-control" name="file">
+            <button class="btn btn-outline-secondary" type="submit">Upload</button>
+        </div>
+    </form>
+</div>
+
+<ul class="list-group">
+    <li class="list-group-item">SIP42.8-5-4S.loads <span class="badge bg-secondary">Default</span></li>
+    <!-- Dynamic list would go here -->
+</ul>
+{% endblock %}

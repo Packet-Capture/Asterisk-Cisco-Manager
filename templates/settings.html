@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Settings</h2>
+<form>
+    <div class="mb-3">
+        <label>Asterisk Host</label>
+        <input type="text" class="form-control" value="127.0.0.1">
+    </div>
+    <div class="mb-3">
+        <label>Asterisk AMI User</label>
+        <input type="text" class="form-control" value="admin">
+    </div>
+    <div class="mb-3">
+        <label>Asterisk AMI Secret</label>
+        <input type="password" class="form-control" value="password">
+    </div>
+    <div class="mb-3">
+        <label>TFTP Bind IP</label>
+        <input type="text" class="form-control" value="0.0.0.0">
+    </div>
+    <button type="submit" class="btn btn-primary">Save Settings</button>
+</form>
+
+<hr>
+<h3>Actions</h3>
+<button class="btn btn-warning">Reload Asterisk Configs</button>
+<button class="btn btn-danger">Restart TFTP Server</button>
+{% endblock %}

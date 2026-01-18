@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Dashboard</h1>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-header">Connected Phones</div>
+            <div class="card-body">
+                <h5 class="card-title">0</h5>
+                <p class="card-text">Active devices detected via Asterisk.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-header">TFTP Server</div>
+            <div class="card-body">
+                <h5 class="card-title" id="tftp-status">Running</h5>
+                <p class="card-text">Serving files from ./output</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-header">Asterisk Connection</div>
+            <div class="card-body">
+                <h5 class="card-title" id="asterisk-status">Unknown</h5>
+                <p class="card-text">Status of AMI connection.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3>Asterisk Status</h3>
+<pre class="bg-light p-3 border" id="asterisk-logs">Loading...</pre>
+
+<script>
+    function updateStatus() {
+        fetch('/api/status')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('tftp-status').innerText = data.tftp;
+                document.getElementById('asterisk-status').innerText = data.asterisk;
+                // Update logs mock
+                document.getElementById('asterisk-logs').innerText = `[${new Date().toLocaleTimeString()}] System check: ${data.status}`;
+            });
+    }
+
+    // Update every 5 seconds
+    updateStatus();
+    setInterval(updateStatus, 5000);
+</script>
+{% endblock %}

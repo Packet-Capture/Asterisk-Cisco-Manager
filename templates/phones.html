@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Phone Provisioning</h2>
+<div class="mb-3">
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addPhoneModal">Add Phone</button>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>MAC Address</th>
+            <th>Extension</th>
+            <th>Model</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody id="phone-list">
+        <!-- Dynmically populated -->
+    </tbody>
+</table>
+
+<!-- Add Phone Modal -->
+<div class="modal fade" id="addPhoneModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Provision New Phone</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addPhoneForm">
+                    <div class="mb-3">
+                        <label>MAC Address</label>
+                        <input type="text" class="form-control" name="mac" required placeholder="00:11:22:33:44:55">
+                    </div>
+                    <div class="mb-3">
+                        <label>Extension</label>
+                        <input type="text" class="form-control" name="extension" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>Firmware Load</label>
+                        <input type="text" class="form-control" name="firmware" value="SIP42.8-5-4S">
+                    </div>
+                    <button type="submit" class="btn btn-success">Generate Config</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        loadPhones();
+
+        document.getElementById('addPhoneForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            fetch('/api/phones', {
+                method: 'POST',
+                body: formData
+            })
+                .then(response => response.json())
+                .then(data => {
+                    alert(data.message);
+                    loadPhones();
+                    bootstrap.Modal.getInstance(document.getElementById('addPhoneModal')).hide();
+                });
+        });
+    });
+
+    function loadPhones() {
+        fetch('/api/phones')
+            .then(response => response.json())
+            .then(data => {
+                const tbody = document.getElementById('phone-list');
+                tbody.innerHTML = '';
+                data.forEach(phone => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                    <td>${phone.mac}</td>
+                    <td>Unknown</td>
+                    <td>79xx</td>
+                    <td><span class="badge bg-success">Configured</span></td>
+                    <td>
+                        <a href="#" class="btn btn-sm btn-info">Edit</a>
+                        <a href="#" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                `;
+                    tbody.appendChild(tr);
+                });
+            });
+    }
+</script>
+{% endblock %}
